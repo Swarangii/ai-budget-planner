@@ -221,7 +221,7 @@ const Dashboard = () => {
                       </div>
                       <div>
                         <p className="font-medium text-sm">{transaction.description}</p>
-                        <p className="text-xs text-slate-500">{transaction.category}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{transaction.category}</p>
                       </div>
                     </div>
                     <div className="text-right">
