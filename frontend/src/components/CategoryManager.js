@@ -219,7 +219,7 @@ const CategoryManager = () => {
       </div>
 
       {/* Expense Categories */}
-      <Card>
+      <Card className="dark:bg-slate-800 dark:border-slate-700">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingDown className="w-5 h-5 text-red-600" />
