@@ -211,7 +211,7 @@ const Dashboard = () => {
               {recentTransactions.map((transaction) => {
                 const category = getCategoryById(transaction.categoryId);
                 return (
-                  <div key={transaction.id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <div key={transaction.id} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
                     <div className="flex items-center gap-3">
                       <div 
                         className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-medium"
