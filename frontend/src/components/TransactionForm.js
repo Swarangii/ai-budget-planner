@@ -84,20 +84,20 @@ const TransactionForm = () => {
               <RadioGroup 
                 value={formData.type} 
                 onValueChange={(value) => setFormData({...formData, type: value, category: ''})}
-                className="flex gap-6"
+                className="flex gap-4"
               >
-                <div className="flex items-center space-x-2 bg-red-50 p-4 rounded-lg border border-red-200 hover:bg-red-100 transition-colors cursor-pointer">
-                  <RadioGroupItem value="expense" id="expense" />
-                  <label htmlFor="expense" className="flex items-center gap-2 cursor-pointer">
-                    <ArrowDownRight className="w-5 h-5 text-red-600" />
-                    <span className="font-medium text-red-700">Expense</span>
+                <div className="flex items-center space-x-3 bg-red-50 dark:bg-red-950/30 p-4 rounded-lg border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-950/50 transition-colors cursor-pointer flex-1">
+                  <RadioGroupItem value="expense" id="expense" className="border-red-400 dark:border-red-600 text-red-600 dark:text-red-400" />
+                  <label htmlFor="expense" className="flex items-center gap-2 cursor-pointer flex-1">
+                    <ArrowDownRight className="w-5 h-5 text-red-600 dark:text-red-400" />
+                    <span className="font-medium text-red-700 dark:text-red-300">Expense</span>
                   </label>
                 </div>
-                <div className="flex items-center space-x-2 bg-emerald-50 p-4 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer">
-                  <RadioGroupItem value="income" id="income" />
-                  <label htmlFor="income" className="flex items-center gap-2 cursor-pointer">
-                    <ArrowUpRight className="w-5 h-5 text-emerald-600" />
-                    <span className="font-medium text-emerald-700">Income</span>
+                <div className="flex items-center space-x-3 bg-emerald-50 dark:bg-emerald-950/30 p-4 rounded-lg border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer flex-1">
+                  <RadioGroupItem value="income" id="income" className="border-emerald-400 dark:border-emerald-600 text-emerald-600 dark:text-emerald-400" />
+                  <label htmlFor="income" className="flex items-center gap-2 cursor-pointer flex-1">
+                    <ArrowUpRight className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="font-medium text-emerald-700 dark:text-emerald-300">Income</span>
                   </label>
                 </div>
               </RadioGroup>
