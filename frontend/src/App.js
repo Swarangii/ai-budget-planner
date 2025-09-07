@@ -122,15 +122,26 @@ const Sidebar = () => {
 };
 
 const Layout = ({ children }) => {
+  const { logout } = useAuth();
+  
   return (
     <div className="flex bg-slate-50 dark:bg-slate-900 min-h-screen transition-colors duration-200">
       <Sidebar />
       <main className="flex-1 p-8">
         <div className="max-w-7xl mx-auto">
-          {/* Header with Theme Toggle and Notifications */}
-          <div className="flex items-center justify-end gap-4 mb-8">
+          {/* Header with Theme Toggle, Notifications, and Logout */}
+          <div className="flex items-center justify-end gap-4 mb-8 sticky top-0 z-40 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-sm py-4 -mt-4">
             <NotificationCenter />
             <ThemeToggle />
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={logout}
+              className="text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 dark:text-red-400 dark:border-red-800 dark:hover:bg-red-950/20 transition-colors"
+            >
+              <LogOut className="w-4 h-4 mr-1" />
+              Logout
+            </Button>
           </div>
           {children}
         </div>
