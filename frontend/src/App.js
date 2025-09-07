@@ -66,9 +66,9 @@ const Sidebar = () => {
       </nav>
 
       {/* User Profile Section */}
-      <div className="absolute bottom-6 left-6 right-6">
-        <Card className="p-4 bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm border-slate-200 dark:border-slate-600">
-          <div className="flex items-center gap-3">
+      <div className="mt-auto pt-4">
+        <div className="border-t border-slate-200 dark:border-slate-600 pt-4">
+          <div className="flex items-center gap-3 p-3 rounded-lg bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm border border-slate-200 dark:border-slate-600">
             <Avatar className="w-10 h-10">
               <AvatarImage src={user?.avatar} alt={user?.name} />
               <AvatarFallback className="bg-gradient-to-br from-emerald-400 to-blue-500 text-white font-medium">
@@ -85,24 +85,35 @@ const Sidebar = () => {
             </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="w-8 h-8 p-0">
+                <Button variant="ghost" size="sm" className="w-8 h-8 p-0 hover:bg-slate-200 dark:hover:bg-slate-600">
                   <User className="w-4 h-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
+              <DropdownMenuContent align="end" className="w-48 mb-2">
                 <DropdownMenuItem>
                   <User className="w-4 h-4 mr-2" />
                   Profile Settings
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={logout} className="text-red-600 focus:text-red-600">
+                <DropdownMenuItem onClick={logout} className="text-red-600 focus:text-red-600 dark:text-red-400">
                   <LogOut className="w-4 h-4 mr-2" />
                   Logout
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-        </Card>
+          
+          {/* Quick Logout Button */}
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={logout}
+            className="w-full mt-2 text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20 transition-colors"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Logout
+          </Button>
+        </div>
       </div>
     </div>
   );
