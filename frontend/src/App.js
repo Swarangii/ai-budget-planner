@@ -23,6 +23,7 @@ import { Wallet, PlusCircle, Settings, BarChart3, Home, LogOut, User } from 'luc
 
 const Sidebar = () => {
   const location = useLocation();
+  const { user, logout } = useAuth();
   
   const menuItems = [
     { path: '/', icon: Home, label: 'Dashboard', color: 'text-emerald-600' },
@@ -31,12 +32,12 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="w-64 bg-gradient-to-b from-slate-50 to-slate-100 border-r border-slate-200 min-h-screen p-6">
+    <div className="w-64 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 border-r border-slate-200 dark:border-slate-700 min-h-screen p-6">
       <div className="flex items-center gap-3 mb-8">
         <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-xl flex items-center justify-center">
           <Wallet className="w-6 h-6 text-white" />
         </div>
-        <h1 className="text-xl font-bold text-slate-800">Budget Planner</h1>
+        <h1 className="text-xl font-bold text-slate-800 dark:text-white">Budget Planner</h1>
       </div>
       
       <nav className="space-y-2">
@@ -50,12 +51,12 @@ const Sidebar = () => {
                 variant={isActive ? "secondary" : "ghost"}
                 className={`w-full justify-start gap-3 h-12 transition-all duration-200 hover:scale-105 ${
                   isActive 
-                    ? 'bg-white shadow-md border border-slate-200' 
-                    : 'hover:bg-white/50'
+                    ? 'bg-white dark:bg-slate-700 shadow-md border border-slate-200 dark:border-slate-600' 
+                    : 'hover:bg-white/50 dark:hover:bg-slate-700/50'
                 }`}
               >
-                <Icon className={`w-5 h-5 ${isActive ? item.color : 'text-slate-600'}`} />
-                <span className={isActive ? 'text-slate-800 font-medium' : 'text-slate-600'}>
+                <Icon className={`w-5 h-5 ${isActive ? item.color : 'text-slate-600 dark:text-slate-400'}`} />
+                <span className={isActive ? 'text-slate-800 dark:text-white font-medium' : 'text-slate-600 dark:text-slate-400'}>
                   {item.label}
                 </span>
               </Button>
@@ -63,6 +64,46 @@ const Sidebar = () => {
           );
         })}
       </nav>
+
+      {/* User Profile Section */}
+      <div className="absolute bottom-6 left-6 right-6">
+        <Card className="p-4 bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm border-slate-200 dark:border-slate-600">
+          <div className="flex items-center gap-3">
+            <Avatar className="w-10 h-10">
+              <AvatarImage src={user?.avatar} alt={user?.name} />
+              <AvatarFallback className="bg-gradient-to-br from-emerald-400 to-blue-500 text-white font-medium">
+                {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-slate-800 dark:text-white truncate">
+                {user?.name || 'User'}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                {user?.email}
+              </p>
+            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="w-8 h-8 p-0">
+                  <User className="w-4 h-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem>
+                  <User className="w-4 h-4 mr-2" />
+                  Profile Settings
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={logout} className="text-red-600 focus:text-red-600">
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 };
