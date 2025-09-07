@@ -110,10 +110,15 @@ const Sidebar = () => {
 
 const Layout = ({ children }) => {
   return (
-    <div className="flex bg-slate-50 min-h-screen">
+    <div className="flex bg-slate-50 dark:bg-slate-900 min-h-screen transition-colors duration-200">
       <Sidebar />
       <main className="flex-1 p-8">
         <div className="max-w-7xl mx-auto">
+          {/* Header with Theme Toggle and Notifications */}
+          <div className="flex items-center justify-end gap-4 mb-8">
+            <NotificationCenter />
+            <ThemeToggle />
+          </div>
           {children}
         </div>
       </main>
@@ -121,19 +126,48 @@ const Layout = ({ children }) => {
   );
 };
 
+const AppContent = () => {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-2xl flex items-center justify-center mb-4 mx-auto animate-pulse">
+            <Wallet className="w-8 h-8 text-white" />
+          </div>
+          <p className="text-slate-600 dark:text-slate-400">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthForm />;
+  }
+
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/add-transaction" element={<TransactionForm />} />
+        <Route path="/categories" element={<CategoryManager />} />
+      </Routes>
+    </Layout>
+  );
+};
+
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/add-transaction" element={<TransactionForm />} />
-            <Route path="/categories" element={<CategoryManager />} />
-          </Routes>
-        </Layout>
-      </BrowserRouter>
-    </div>
+    <ThemeProvider>
+      <AuthProvider>
+        <div className="App">
+          <BrowserRouter>
+            <AppContent />
+          </BrowserRouter>
+        </div>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
