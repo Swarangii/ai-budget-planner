@@ -280,7 +280,7 @@ const CategoryManager = () => {
       </Card>
 
       {/* Income Categories */}
-      <Card>
+      <Card className="dark:bg-slate-800 dark:border-slate-700">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-emerald-600" />
