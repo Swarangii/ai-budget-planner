@@ -207,71 +207,71 @@ const AuthForm = () => {
                 </div>
               </TabsContent>
 
-              <TabsContent value="signup" className="p-6 pt-4">
-                <form onSubmit={handleSignup} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="signup-name">Full Name</Label>
+              <TabsContent value="signup" className="p-8 pt-6 space-y-6">
+                <form onSubmit={handleSignup} className="space-y-5">
+                  <div className="space-y-3">
+                    <Label htmlFor="signup-name" className="text-slate-700 dark:text-slate-300 font-medium">Full Name</Label>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-500" />
+                      <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500 dark:text-slate-400" />
                       <Input
                         id="signup-name"
                         type="text"
                         placeholder="Enter your full name"
                         value={signupData.name}
                         onChange={(e) => setSignupData({...signupData, name: e.target.value})}
-                        className="pl-10"
+                        className="pl-12 h-12 text-base border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white focus:border-purple-500 dark:focus:border-purple-400"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="signup-email">Email</Label>
+                  <div className="space-y-3">
+                    <Label htmlFor="signup-email" className="text-slate-700 dark:text-slate-300 font-medium">Email Address</Label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-500" />
+                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500 dark:text-slate-400" />
                       <Input
                         id="signup-email"
                         type="email"
                         placeholder="Enter your email"
                         value={signupData.email}
                         onChange={(e) => setSignupData({...signupData, email: e.target.value})}
-                        className="pl-10"
+                        className="pl-12 h-12 text-base border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white focus:border-purple-500 dark:focus:border-purple-400"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="signup-password">Password</Label>
+                  <div className="space-y-3">
+                    <Label htmlFor="signup-password" className="text-slate-700 dark:text-slate-300 font-medium">Password</Label>
                     <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-500" />
+                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500 dark:text-slate-400" />
                       <Input
                         id="signup-password"
                         type={showPassword ? "text" : "password"}
-                        placeholder="Create a password"
+                        placeholder="Create a password (min 6 characters)"
                         value={signupData.password}
                         onChange={(e) => setSignupData({...signupData, password: e.target.value})}
-                        className="pl-10 pr-10"
+                        className="pl-12 pr-12 h-12 text-base border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white focus:border-purple-500 dark:focus:border-purple-400"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 hover:text-slate-700"
+                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
                       >
-                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                       </button>
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="signup-confirm">Confirm Password</Label>
+                  <div className="space-y-3">
+                    <Label htmlFor="signup-confirm" className="text-slate-700 dark:text-slate-300 font-medium">Confirm Password</Label>
                     <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-500" />
+                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500 dark:text-slate-400" />
                       <Input
                         id="signup-confirm"
                         type="password"
                         placeholder="Confirm your password"
                         value={signupData.confirmPassword}
                         onChange={(e) => setSignupData({...signupData, confirmPassword: e.target.value})}
-                        className="pl-10"
+                        className="pl-12 h-12 text-base border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white focus:border-purple-500 dark:focus:border-purple-400"
                       />
                     </div>
                   </div>
@@ -279,17 +279,17 @@ const AuthForm = () => {
                   <Button 
                     type="submit" 
                     disabled={isLoading}
-                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white transition-all duration-200"
+                    className="w-full h-12 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold text-base transition-all duration-200 shadow-lg hover:shadow-xl"
                   >
                     {isLoading ? (
                       <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        <Loader2 className="w-5 h-5 mr-2 animate-spin" />
                         Creating account...
                       </>
                     ) : (
                       <>
                         Create Account
-                        <ArrowRight className="w-4 h-4 ml-2" />
+                        <ArrowRight className="w-5 h-5 ml-2" />
                       </>
                     )}
                   </Button>
