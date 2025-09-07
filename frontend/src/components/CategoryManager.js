@@ -290,7 +290,7 @@ const CategoryManager = () => {
         <CardContent>
           <div className="space-y-4">
             {incomeCategories.map((category) => (
-              <div key={category.id} className="flex items-center justify-between p-4 rounded-lg border bg-slate-50 hover:bg-slate-100 transition-colors">
+              <div key={category.id} className="flex items-center justify-between p-4 rounded-lg border bg-slate-50 dark:bg-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors dark:border-slate-600">
                 <div className="flex items-center gap-4">
                   <div 
                     className="w-4 h-4 rounded-full" 
