@@ -129,8 +129,8 @@ const NotificationCenter = () => {
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 p-0" align="end">
-        <Card className="border-0 shadow-lg">
+      <PopoverContent className="w-80 p-0 z-50" align="end" sideOffset={5}>
+        <Card className="border-0 shadow-xl">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <CardTitle className="text-lg">Notifications</CardTitle>
@@ -139,7 +139,7 @@ const NotificationCenter = () => {
                   variant="ghost" 
                   size="sm" 
                   onClick={markAllAsRead}
-                  className="text-xs"
+                  className="text-xs hover:bg-slate-100 dark:hover:bg-slate-700"
                 >
                   Mark all read
                 </Button>
