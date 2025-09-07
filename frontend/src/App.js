@@ -7,6 +7,7 @@ import CategoryManager from './components/CategoryManager';
 import AuthForm from './components/AuthForm';
 import NotificationCenter from './components/NotificationCenter';
 import ThemeToggle from './components/ThemeToggle';
+import ArexoChat from './components/ArexoChat';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Button } from './components/ui/button';
