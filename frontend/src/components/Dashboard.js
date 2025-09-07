@@ -79,13 +79,13 @@ const Dashboard = () => {
 
       {/* Alerts */}
       {overBudgetCategories.length > 0 && (
-        <Card className="border-orange-200 bg-orange-50">
+        <Card className="border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/30">
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 text-orange-600" />
+              <AlertCircle className="w-5 h-5 text-orange-600 dark:text-orange-400" />
               <div>
-                <p className="font-medium text-orange-800">Budget Alert</p>
-                <p className="text-sm text-orange-700">
+                <p className="font-medium text-orange-800 dark:text-orange-200">Budget Alert</p>
+                <p className="text-sm text-orange-700 dark:text-orange-300">
                   {overBudgetCategories.length} {overBudgetCategories.length === 1 ? 'category has' : 'categories have'} exceeded their budget
                 </p>
               </div>
