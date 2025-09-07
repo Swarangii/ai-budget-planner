@@ -141,41 +141,41 @@ const AuthForm = () => {
                 </TabsTrigger>
               </TabsList>
 
-              <TabsContent value="login" className="p-6 pt-4">
-                <form onSubmit={handleLogin} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="login-email">Email</Label>
+              <TabsContent value="login" className="p-8 pt-6 space-y-6">
+                <form onSubmit={handleLogin} className="space-y-5">
+                  <div className="space-y-3">
+                    <Label htmlFor="login-email" className="text-slate-700 dark:text-slate-300 font-medium">Email Address</Label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-500" />
+                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500 dark:text-slate-400" />
                       <Input
                         id="login-email"
                         type="email"
                         placeholder="Enter your email"
                         value={loginData.email}
                         onChange={(e) => setLoginData({...loginData, email: e.target.value})}
-                        className="pl-10"
+                        className="pl-12 h-12 text-base border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white focus:border-blue-500 dark:focus:border-blue-400"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="login-password">Password</Label>
+                  <div className="space-y-3">
+                    <Label htmlFor="login-password" className="text-slate-700 dark:text-slate-300 font-medium">Password</Label>
                     <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-500" />
+                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500 dark:text-slate-400" />
                       <Input
                         id="login-password"
                         type={showPassword ? "text" : "password"}
                         placeholder="Enter your password"
                         value={loginData.password}
                         onChange={(e) => setLoginData({...loginData, password: e.target.value})}
-                        className="pl-10 pr-10"
+                        className="pl-12 pr-12 h-12 text-base border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white focus:border-blue-500 dark:focus:border-blue-400"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 hover:text-slate-700"
+                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
                       >
-                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                       </button>
                     </div>
                   </div>
@@ -183,26 +183,26 @@ const AuthForm = () => {
                   <Button 
                     type="submit" 
                     disabled={isLoading}
-                    className="w-full bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white transition-all duration-200"
+                    className="w-full h-12 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white font-semibold text-base transition-all duration-200 shadow-lg hover:shadow-xl"
                   >
                     {isLoading ? (
                       <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        <Loader2 className="w-5 h-5 mr-2 animate-spin" />
                         Logging in...
                       </>
                     ) : (
                       <>
                         Login
-                        <ArrowRight className="w-4 h-4 ml-2" />
+                        <ArrowRight className="w-5 h-5 ml-2" />
                       </>
                     )}
                   </Button>
                 </form>
 
-                <div className="mt-6">
-                  <Separator />
-                  <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-4">
-                    Demo credentials: any email & password
+                <div className="pt-4">
+                  <Separator className="dark:bg-slate-600" />
+                  <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-6 bg-slate-50 dark:bg-slate-800 px-4 py-2 rounded-lg">
+                    <span className="font-medium">Demo credentials:</span> Use any email & password
                   </p>
                 </div>
               </TabsContent>
