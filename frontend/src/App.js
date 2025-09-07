@@ -32,41 +32,43 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="w-64 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 border-r border-slate-200 dark:border-slate-700 min-h-screen p-6">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-xl flex items-center justify-center">
-          <Wallet className="w-6 h-6 text-white" />
+    <div className="w-64 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 border-r border-slate-200 dark:border-slate-700 min-h-screen flex flex-col">
+      <div className="p-6">
+        <div className="flex items-center gap-3 mb-8">
+          <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-xl flex items-center justify-center">
+            <Wallet className="w-6 h-6 text-white" />
+          </div>
+          <h1 className="text-xl font-bold text-slate-800 dark:text-white">Budget Planner</h1>
         </div>
-        <h1 className="text-xl font-bold text-slate-800 dark:text-white">Budget Planner</h1>
+        
+        <nav className="space-y-2">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = location.pathname === item.path;
+            
+            return (
+              <Link key={item.path} to={item.path}>
+                <Button
+                  variant={isActive ? "secondary" : "ghost"}
+                  className={`w-full justify-start gap-3 h-12 transition-all duration-200 hover:scale-105 ${
+                    isActive 
+                      ? 'bg-white dark:bg-slate-700 shadow-md border border-slate-200 dark:border-slate-600' 
+                      : 'hover:bg-white/50 dark:hover:bg-slate-700/50'
+                  }`}
+                >
+                  <Icon className={`w-5 h-5 ${isActive ? item.color : 'text-slate-600 dark:text-slate-400'}`} />
+                  <span className={isActive ? 'text-slate-800 dark:text-white font-medium' : 'text-slate-600 dark:text-slate-400'}>
+                    {item.label}
+                  </span>
+                </Button>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
-      
-      <nav className="space-y-2">
-        {menuItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = location.pathname === item.path;
-          
-          return (
-            <Link key={item.path} to={item.path}>
-              <Button
-                variant={isActive ? "secondary" : "ghost"}
-                className={`w-full justify-start gap-3 h-12 transition-all duration-200 hover:scale-105 ${
-                  isActive 
-                    ? 'bg-white dark:bg-slate-700 shadow-md border border-slate-200 dark:border-slate-600' 
-                    : 'hover:bg-white/50 dark:hover:bg-slate-700/50'
-                }`}
-              >
-                <Icon className={`w-5 h-5 ${isActive ? item.color : 'text-slate-600 dark:text-slate-400'}`} />
-                <span className={isActive ? 'text-slate-800 dark:text-white font-medium' : 'text-slate-600 dark:text-slate-400'}>
-                  {item.label}
-                </span>
-              </Button>
-            </Link>
-          );
-        })}
-      </nav>
 
       {/* User Profile Section */}
-      <div className="mt-auto pt-4">
+      <div className="mt-auto p-6">
         <div className="border-t border-slate-200 dark:border-slate-600 pt-4">
           <div className="flex items-center gap-3 p-3 rounded-lg bg-white/50 dark:bg-slate-700/50 backdrop-blur-sm border border-slate-200 dark:border-slate-600">
             <Avatar className="w-10 h-10">
