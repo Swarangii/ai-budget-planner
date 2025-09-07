@@ -65,13 +65,13 @@ const TransactionForm = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-8">
       <div className="text-center">
-        <h1 className="text-3xl font-bold text-slate-800 mb-2">Add Transaction</h1>
-        <p className="text-slate-600">Record your income or expense</p>
+        <h1 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Add Transaction</h1>
+        <p className="text-slate-600 dark:text-slate-400">Record your income or expense</p>
       </div>
 
-      <Card className="shadow-lg border-0">
-        <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-t-lg">
-          <CardTitle className="flex items-center gap-2 text-slate-800">
+      <Card className="shadow-lg border-0 dark:bg-slate-800 dark:border-slate-700">
+        <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 rounded-t-lg">
+          <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-white">
             <PlusCircle className="w-6 h-6 text-blue-600" />
             New Transaction
           </CardTitle>
