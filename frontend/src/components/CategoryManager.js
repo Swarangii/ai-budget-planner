@@ -120,8 +120,8 @@ const CategoryManager = () => {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-slate-800">Categories & Budgets</h1>
-          <p className="text-slate-600 mt-1">Manage your spending categories and set budgets</p>
+          <h1 className="text-3xl font-bold text-slate-800 dark:text-white">Categories & Budgets</h1>
+          <p className="text-slate-600 dark:text-slate-400 mt-1">Manage your spending categories and set budgets</p>
         </div>
         
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
