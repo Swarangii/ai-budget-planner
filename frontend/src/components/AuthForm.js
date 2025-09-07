@@ -299,9 +299,16 @@ const AuthForm = () => {
           </CardContent>
         </Card>
 
-        <div className="text-center">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            By continuing, you agree to our Terms of Service and Privacy Policy
+        <div className="text-center mt-8">
+          <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            By continuing, you agree to our{' '}
+            <span className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium">
+              Terms of Service
+            </span>{' '}
+            and{' '}
+            <span className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium">
+              Privacy Policy
+            </span>
           </p>
         </div>
       </div>
