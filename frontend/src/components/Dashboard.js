@@ -228,7 +228,7 @@ const Dashboard = () => {
                       <p className={`font-medium ${transaction.type === 'income' ? 'text-emerald-600' : 'text-red-600'}`}>
                         {transaction.type === 'income' ? '+' : ''}${Math.abs(transaction.amount).toLocaleString()}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {new Date(transaction.date).toLocaleDateString()}
                       </p>
                     </div>
