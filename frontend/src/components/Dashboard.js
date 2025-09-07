@@ -183,7 +183,7 @@ const Dashboard = () => {
                       <p className="text-sm font-medium">
                         ${category.spent.toFixed(0)} / ${category.budget}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         ${category.remaining.toFixed(0)} remaining
                       </p>
                     </div>
