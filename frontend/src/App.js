@@ -4,9 +4,22 @@ import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-do
 import Dashboard from './components/Dashboard';
 import TransactionForm from './components/TransactionForm';
 import CategoryManager from './components/CategoryManager';
+import AuthForm from './components/AuthForm';
+import NotificationCenter from './components/NotificationCenter';
+import ThemeToggle from './components/ThemeToggle';
+import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { Button } from './components/ui/button';
 import { Card } from './components/ui/card';
-import { Wallet, PlusCircle, Settings, BarChart3, Home } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from './components/ui/avatar';
+import { 
+  DropdownMenu, 
+  DropdownMenuContent, 
+  DropdownMenuItem, 
+  DropdownMenuSeparator,
+  DropdownMenuTrigger 
+} from './components/ui/dropdown-menu';
+import { Wallet, PlusCircle, Settings, BarChart3, Home, LogOut, User } from 'lucide-react';
 
 const Sidebar = () => {
   const location = useLocation();
