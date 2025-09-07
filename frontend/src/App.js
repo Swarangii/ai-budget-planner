@@ -178,6 +178,7 @@ const AppContent = () => {
         <Route path="/add-transaction" element={<TransactionForm />} />
         <Route path="/categories" element={<CategoryManager />} />
       </Routes>
+      <ArexoChat />
     </Layout>
   );
 };
