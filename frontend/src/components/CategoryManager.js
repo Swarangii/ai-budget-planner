@@ -246,7 +246,7 @@ const CategoryManager = () => {
                       </div>
                       {category.budget > 0 && (
                         <div className="space-y-1">
-                          <div className="flex justify-between text-sm text-slate-600">
+                          <div className="flex justify-between text-sm text-slate-600 dark:text-slate-400">
                             <span>${stats.spent.toFixed(0)} spent</span>
                             <span>${category.budget} budget</span>
                           </div>
