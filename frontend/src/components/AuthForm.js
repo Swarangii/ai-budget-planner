@@ -113,24 +113,30 @@ const AuthForm = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-6">
+      <div className="w-full max-w-md">
         {/* Logo/Header */}
-        <div className="text-center">
-          <div className="mx-auto w-16 h-16 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
-            <Wallet className="w-8 h-8 text-white" />
+        <div className="text-center mb-8">
+          <div className="mx-auto w-20 h-20 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-2xl flex items-center justify-center mb-6 shadow-xl">
+            <Wallet className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-slate-800 dark:text-white">Budget Planner</h1>
-          <p className="text-slate-600 dark:text-slate-400 mt-2">Track your finances with ease</p>
+          <h1 className="text-4xl font-bold text-slate-800 dark:text-white mb-2">Budget Planner</h1>
+          <p className="text-slate-600 dark:text-slate-400 text-lg">Track your finances with ease</p>
         </div>
 
-        <Card className="shadow-xl border-0 dark:bg-slate-800">
+        <Card className="shadow-2xl border-0 dark:bg-slate-800 dark:border-slate-700 overflow-hidden">
           <CardContent className="p-0">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-2 bg-slate-100 dark:bg-slate-700 m-6 mb-0">
-                <TabsTrigger value="login" className="data-[state=active]:bg-white dark:data-[state=active]:bg-slate-600">
+              <TabsList className="grid w-full grid-cols-2 bg-slate-100 dark:bg-slate-700 m-0 rounded-none h-14">
+                <TabsTrigger 
+                  value="login" 
+                  className="data-[state=active]:bg-white dark:data-[state=active]:bg-slate-600 data-[state=active]:text-slate-900 dark:data-[state=active]:text-white text-base font-medium h-full rounded-none"
+                >
                   Login
                 </TabsTrigger>
-                <TabsTrigger value="signup" className="data-[state=active]:bg-white dark:data-[state=active]:bg-slate-600">
+                <TabsTrigger 
+                  value="signup" 
+                  className="data-[state=active]:bg-white dark:data-[state=active]:bg-slate-600 data-[state=active]:text-slate-900 dark:data-[state=active]:text-white text-base font-medium h-full rounded-none"
+                >
                   Sign Up
                 </TabsTrigger>
               </TabsList>
